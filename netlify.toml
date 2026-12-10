@@ -1,0 +1,12 @@
+# The site lives in the portfolio/ subfolder and is built with Vite (npm).
+[build]
+  base = "portfolio"
+  # Install dependencies first: the lockfile is empty and this deploy path does
+  # not install them automatically
+  command = "npm install && npm run build"
+  # Relative to the base directory, i.e. portfolio/dist
+  publish = "dist"
+
+[build.environment]
+  # Vite 8 and its plugins require Node.js 22.12+ (or 20.19+)
+  NODE_VERSION = "24"
