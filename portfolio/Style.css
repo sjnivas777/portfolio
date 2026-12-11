@@ -378,7 +378,7 @@ button {
     position: absolute;
     inset: 18px -18px -18px 18px;
     border: 1px solid var(--accent);
-    border-radius: 200px 200px var(--radius) var(--radius);
+    border-radius: 0;
     z-index: 0;
 }
 
@@ -388,7 +388,7 @@ button {
     width: 100%;
     aspect-ratio: 4 / 5;
     object-fit: cover;
-    border-radius: 200px 200px var(--radius) var(--radius);
+    border-radius: 0;
     background: var(--card-color);
     box-shadow: var(--shadow);
 }
