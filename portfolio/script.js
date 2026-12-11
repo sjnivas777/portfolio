@@ -40,7 +40,30 @@ themeToggle.addEventListener("click", function () {
         console.log("Unable to save theme");
     }
 
-})
+});
+
+
+
+window.addEventListener("load", function () {
+
+    const loader = document.getElementById("loader");
+    const login = document.getElementById("login");
+
+    // Show loader for 5 seconds
+    setTimeout(function () {
+
+        // Hide loader
+        loader.style.opacity = "0";
+        loader.style.visibility = "hidden";
+
+        // Show login page
+        if (login) {
+            login.style.display = "block";
+        }
+
+    }, 1000);
+
+});
 
 
 
