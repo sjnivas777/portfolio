@@ -67,6 +67,46 @@ window.addEventListener("load", function () {
 
 
 
+// ===== DARK / LIGHT THEME =====
+
+const themeToggle = document.getElementById("themeToggle");
+
+// Load saved theme
+let savedTheme = localStorage.getItem("portfolio-theme") || "dark";
+
+// Apply theme
+function applyTheme(theme) {
+
+    document.body.setAttribute("data-theme", theme);
+
+    if (theme === "dark") {
+        themeToggle.innerHTML = "☀";
+        themeToggle.setAttribute("aria-label", "Switch to light mode");
+    } else {
+        themeToggle.innerHTML = "🌙";
+        themeToggle.setAttribute("aria-label", "Switch to dark mode");
+    }
+
+    localStorage.setItem("portfolio-theme", theme);
+}
+
+// Initial theme
+applyTheme(savedTheme);
+
+// Toggle theme
+themeToggle.addEventListener("click", function () {
+
+    const currentTheme =
+        document.body.getAttribute("data-theme");
+
+    const newTheme =
+        currentTheme === "dark" ? "light" : "dark";
+
+    applyTheme(newTheme);
+
+});
+
+
 // =================================
 // 2. MOBILE MENU
 // =================================

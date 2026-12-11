@@ -109,3 +109,82 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+
+/* ===== DARK AND LIGHT THEME ===== */
+
+:root {
+    --bg-color: #101010;
+    --card-color: #1c1c1c;
+    --text-color: #ffffff;
+    --secondary-color: #b5b5b5;
+    --border-color: #333333;
+    --accent-color: #00c853;
+    --navbar-color: #151515;
+}
+
+body[data-theme="light"] {
+    --bg-color: #f5f7fa;
+    --card-color: #ffffff;
+    --text-color: #171717;
+    --secondary-color: #666666;
+    --border-color: #dddddd;
+    --accent-color: #008f45;
+    --navbar-color: #ffffff;
+}
+
+/* Main background */
+body {
+    background-color: var(--bg-color) !important;
+    color: var(--text-color) !important;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Navbar */
+.navbar {
+    background-color: var(--navbar-color) !important;
+}
+
+/* Cards */
+.card {
+    background-color: var(--card-color) !important;
+    color: var(--text-color) !important;
+    border: 1px solid var(--border-color);
+}
+
+/* Text */
+h1, h2, h3, p, label {
+    color: var(--text-color);
+}
+
+.muted, .intro {
+    color: var(--secondary-color);
+}
+
+/* Links */
+.nav a, .link {
+    color: var(--accent-color);
+}
+
+/* Inputs */
+input, textarea {
+    background-color: var(--card-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+}
+
+/* Footer */
+.footer {
+    background-color: var(--navbar-color);
+    color: var(--text-color);
+}
+
+/* Theme button */
+.icon-btn {
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.icon-btn:hover {
+    transform: scale(1.1);
+}
