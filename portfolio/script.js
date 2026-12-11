@@ -40,8 +40,7 @@
     }
 
     const saved = safeGet("theme");
-    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    applyTheme(saved || (prefersDark ? "dark" : "light"));
+    applyTheme(saved || "dark");
 
     if (themeToggle) {
         themeToggle.addEventListener("click", function () {
