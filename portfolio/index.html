@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 
@@ -6,38 +7,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Sri Rohithnivas S J | Aspiring Full Stack Developer</title>
+    <title>Sri Rohithnivas S J | Full Stack Developer</title>
 
     <meta name="description"
-          content="Portfolio of Sri Rohithnivas S J, an aspiring Full Stack Developer skilled in HTML, CSS, JavaScript, Java, Python, React and Spring Boot.">
+        content="Portfolio of Sri Rohithnivas S J, Full Stack Developer skilled in HTML, CSS, JavaScript, Java, Python, React and Spring Boot.">
 
     <meta name="keywords"
-          content="Sri Rohithnivas, Full Stack Developer, Web Developer, Java Developer, Portfolio">
+        content="Sri Rohithnivas, Full Stack Developer, Java Developer, Web Developer, Portfolio">
 
-    <meta name="author"
-          content="Sri Rohithnivas S J">
+    <meta name="author" content="Sri Rohithnivas S J">
+    <meta name="theme-color" content="#121110">
+    <meta name="robots" content="index, follow">
 
-    <meta name="theme-color"
-          content="#121110">
-
-    <meta name="robots"
-          content="index, follow">
-
-    <!-- Open Graph Meta Tags -->
-    <meta property="og:title"
-          content="Sri Rohithnivas S J | Portfolio">
-
+    <!-- Open Graph -->
+    <meta property="og:title" content="Sri Rohithnivas S J | Portfolio">
     <meta property="og:description"
-          content="Explore my portfolio, technical skills and projects.">
+        content="Explore my portfolio, technical skills and development projects.">
+    <meta property="og:type" content="website">
 
-    <meta property="og:type"
-          content="website">
-
-    <!-- Fonts -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700&display=swap"
-          rel="stylesheet">
+        rel="stylesheet">
 
     <!-- CSS -->
     <link rel="stylesheet" href="Style.css">
@@ -45,21 +38,17 @@
 
 <body>
 
-    <!-- =================================
-         HEADER / NAVBAR
-    ================================== -->
-
+    <!-- HEADER -->
     <header class="navbar">
 
         <div class="container nav-inner">
 
-            <!-- Logo -->
             <a href="#home" class="logo">
                 SJ <span>Nivas.</span>
             </a>
 
             <!-- Navigation -->
-            <nav class="nav" id="menu">
+            <nav class="nav" id="menu" aria-label="Main navigation">
 
                 <a href="#home">Home</a>
                 <a href="#about">About</a>
@@ -69,24 +58,22 @@
 
             </nav>
 
-            <!-- Navigation Buttons -->
+            <!-- Buttons -->
             <div class="nav-buttons">
 
-                <!-- Theme Toggle -->
                 <button class="icon-btn"
-                        id="themeToggle"
-                        type="button"
-                        aria-label="Switch to dark mode">
+                    id="themeToggle"
+                    type="button"
+                    aria-label="Toggle theme">
                     ☾
                 </button>
 
-                <!-- Mobile Menu Toggle -->
                 <button class="icon-btn menu-btn"
-                        id="menuToggle"
-                        type="button"
-                        aria-label="Open menu"
-                        aria-expanded="false"
-                        aria-controls="menu">
+                    id="menuToggle"
+                    type="button"
+                    aria-label="Open menu"
+                    aria-expanded="false"
+                    aria-controls="menu">
                     ☰
                 </button>
 
@@ -97,23 +84,17 @@
     </header>
 
 
-    <!-- =================================
-         MAIN CONTENT
-    ================================== -->
-
+    <!-- MAIN -->
     <main class="container">
 
-
-        <!-- =================================
-             1. HOME SECTION
-        ================================== -->
-
+        <!-- HOME SECTION -->
         <section id="home" class="page home">
 
             <div class="hero-text">
 
                 <div class="availability">
-                    <span class="pulse" aria-hidden="true"></span> Open to Opportunities
+                    <span class="pulse" aria-hidden="true"></span>
+                    Open to Opportunities
                 </div>
 
                 <h1>
@@ -124,9 +105,7 @@
                     </span>
                 </h1>
 
-                <p class="role">
-                    Full Stack Developer
-                </p>
+                <p class="role">Full Stack Developer</p>
 
                 <p class="intro">
                     B.Sc. Computer Science graduate interested in
@@ -138,13 +117,12 @@
                 <div class="buttons">
 
                     <a href="img/Resume.pdf"
-                       download
-                       class="btn">
+                        download="Sri_Rohithnivas_Resume.pdf"
+                        class="btn">
                         Download Resume
                     </a>
 
-                    <a href="#contact"
-                       class="btn outline">
+                    <a href="#contact" class="btn outline">
                         Contact Me
                     </a>
 
@@ -152,24 +130,28 @@
 
             </div>
 
-            <!-- Replace src with your photo, e.g. img/profile.jpg -->
+            <!-- Profile Image -->
             <figure class="profile-frame">
+
                 <img src="img/pp.jpeg"
-                     alt="Sri Rohithnivas S J"
-                     class="profile-pic">
+                    alt="Sri Rohithnivas S J"
+                    class="profile-pic"
+                    loading="eager">
+
                 <figcaption>Salem, Tamil Nadu</figcaption>
+
             </figure>
 
         </section>
 
 
-        <!-- =================================
-             2. ABOUT SECTION
-        ================================== -->
-
+        <!-- ABOUT SECTION -->
         <section id="about" class="page">
 
-            <h2><span class="num">01</span> About Me</h2>
+            <h2>
+                <span class="num">01</span>
+                About Me
+            </h2>
 
             <div class="about-grid">
 
@@ -177,28 +159,15 @@
 
                     <h3>Personal Information</h3>
 
-                    <p>
-                        <strong>Name:</strong>
-                        Sri Rohithnivas S J
-                    </p>
+                    <p><strong>Name:</strong> Sri Rohithnivas S J</p>
 
-                    <p>
-                        <strong>Degree:</strong>
-                        B.Sc. Computer Science
-                    </p>
+                    <p><strong>Degree:</strong> B.Sc. Computer Science</p>
 
-                    <p>
-                        <strong>Location:</strong>
-                        Salem, Tamil Nadu
-                    </p>
+                    <p><strong>Location:</strong> Salem, Tamil Nadu</p>
 
-                    <p>
-                        <strong>Interest:</strong>
-                        Full Stack Development
-                    </p>
+                    <p><strong>Interest:</strong> Full Stack Development</p>
 
                 </div>
-
 
                 <div class="card">
 
@@ -214,13 +183,11 @@
 
             </div>
 
-
             <h3 class="sub-title">Education</h3>
-
 
             <div class="timeline">
 
-                <div class="card education-card">
+                <article class="card education-card">
 
                     <h3>B.Sc. Computer Science</h3>
 
@@ -230,10 +197,9 @@
 
                     <span class="muted">2026</span>
 
-                </div>
+                </article>
 
-
-                <div class="card education-card">
+                <article class="card education-card">
 
                     <h3>Higher Secondary Certificate (HSC)</h3>
 
@@ -243,10 +209,9 @@
 
                     <span class="muted">2023</span>
 
-                </div>
+                </article>
 
-
-                <div class="card education-card">
+                <article class="card education-card">
 
                     <h3>Secondary School Leaving Certificate (SSLC)</h3>
 
@@ -256,20 +221,20 @@
 
                     <span class="muted">2021</span>
 
-                </div>
+                </article>
 
             </div>
 
         </section>
 
 
-        <!-- =================================
-             3. SKILLS SECTION
-        ================================== -->
-
+        <!-- SKILLS SECTION -->
         <section id="skills" class="page">
 
-            <h2><span class="num">02</span> My Skills</h2>
+            <h2>
+                <span class="num">02</span>
+                My Skills
+            </h2>
 
             <div class="skills-grid">
 
@@ -326,19 +291,17 @@
         </section>
 
 
-        <!-- =================================
-             4. PROJECTS SECTION
-        ================================== -->
-
+        <!-- PROJECTS SECTION -->
         <section id="projects" class="page">
 
-            <h2><span class="num">03</span> My Projects</h2>
+            <h2>
+                <span class="num">03</span>
+                My Projects
+            </h2>
 
             <div class="projects-grid">
 
-
                 <!-- Project 1 -->
-
                 <article class="card project-card">
 
                     <small>PROJECT 01</small>
@@ -351,16 +314,14 @@
                     </p>
 
                     <div class="tags">
-
                         <span class="tag">Java</span>
                         <span class="tag">MySQL</span>
-
                     </div>
 
                     <a href="https://github.com/your-username/student-management-system"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="link">
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="link">
                         GitHub →
                     </a>
 
@@ -368,7 +329,6 @@
 
 
                 <!-- Project 2 -->
-
                 <article class="card project-card">
 
                     <small>PROJECT 02</small>
@@ -381,17 +341,15 @@
                     </p>
 
                     <div class="tags">
-
                         <span class="tag">Java</span>
                         <span class="tag">MySQL</span>
                         <span class="tag">React</span>
-
                     </div>
 
                     <a href="https://github.com/your-username/bike-management-system"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="link">
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="link">
                         GitHub →
                     </a>
 
@@ -399,7 +357,6 @@
 
 
                 <!-- Project 3 -->
-
                 <article class="card project-card">
 
                     <small>PROJECT 03</small>
@@ -412,19 +369,17 @@
                     </p>
 
                     <div class="tags">
-
                         <span class="tag">HTML</span>
                         <span class="tag">CSS</span>
                         <span class="tag">JavaScript</span>
                         <span class="tag">Spring Boot</span>
                         <span class="tag">MySQL</span>
-
                     </div>
 
                     <a href="https://github.com/your-username/ms-dairy"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="link">
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="link">
                         GitHub →
                     </a>
 
@@ -432,7 +387,6 @@
 
 
                 <!-- Project 4 -->
-
                 <article class="card project-card">
 
                     <small>PROJECT 04</small>
@@ -445,16 +399,14 @@
                     </p>
 
                     <div class="tags">
-
                         <span class="tag">Django</span>
                         <span class="tag">React</span>
-
                     </div>
 
                     <a href="https://github.com/your-username/amazon-clone"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="link">
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="link">
                         GitHub →
                     </a>
 
@@ -465,21 +417,19 @@
         </section>
 
 
-        <!-- =================================
-             5. CONTACT SECTION
-        ================================== -->
-
+        <!-- CONTACT SECTION -->
         <section id="contact" class="page">
 
-            <h2><span class="num">04</span> Contact Me</h2>
+            <h2>
+                <span class="num">04</span>
+                Contact Me
+            </h2>
 
             <div class="contact-list">
 
-
                 <!-- Email -->
-
                 <a href="mailto:sjnivas333@gmail.com"
-                   class="card contact-card">
+                    class="card contact-card">
 
                     <span class="skill-icon">✉️</span>
 
@@ -491,11 +441,10 @@
 
 
                 <!-- LinkedIn -->
-
                 <a href="https://www.linkedin.com/in/sri-rohithnivas-s-j-b374ab3ab/"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="card contact-card">
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="card contact-card">
 
                     <span class="skill-icon">💼</span>
 
@@ -507,11 +456,10 @@
 
 
                 <!-- GitHub -->
-
                 <a href="https://github.com/your-username"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="card contact-card">
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="card contact-card">
 
                     <span class="skill-icon">💻</span>
 
@@ -525,29 +473,40 @@
 
 
             <!-- Contact Form -->
-
             <h3 class="sub-title">Send Me a Message</h3>
 
             <form class="form" id="contactForm" novalidate>
 
-                <input type="text"
-                       id="contactName"
-                       placeholder="Your Name"
-                       required
-                       minlength="2"
-                       autocomplete="name">
+                <input
+                    type="text"
+                    id="contactName"
+                    name="name"
+                    placeholder="Your Name"
+                    required
+                    minlength="2"
+                    maxlength="50"
+                    autocomplete="name"
+                    aria-label="Your Name">
 
-                <input type="email"
-                       id="contactEmail"
-                       placeholder="Your Email"
-                       required
-                       autocomplete="email">
+                <input
+                    type="email"
+                    id="contactEmail"
+                    name="email"
+                    placeholder="Your Email"
+                    required
+                    maxlength="100"
+                    autocomplete="email"
+                    aria-label="Your Email">
 
-                <textarea id="contactMessage"
-                          rows="5"
-                          placeholder="Your Message"
-                          required
-                          minlength="10"></textarea>
+                <textarea
+                    id="contactMessage"
+                    name="message"
+                    rows="5"
+                    placeholder="Your Message"
+                    required
+                    minlength="10"
+                    maxlength="1000"
+                    aria-label="Your Message"></textarea>
 
                 <button type="submit" class="btn">
                     Send Message
@@ -556,8 +515,8 @@
             </form>
 
             <p id="formStatus"
-               class="form-status"
-               aria-live="polite">
+                class="form-status"
+                aria-live="polite">
             </p>
 
         </section>
@@ -565,10 +524,7 @@
     </main>
 
 
-    <!-- =================================
-         FOOTER
-    ================================== -->
-
+    <!-- FOOTER -->
     <footer class="footer">
 
         <p>
@@ -580,22 +536,16 @@
     </footer>
 
 
-    <!-- =================================
-         BACK TO TOP
-    ================================== -->
-
+    <!-- BACK TO TOP -->
     <a href="#home"
-       class="scroll-top"
-       aria-label="Back to top">
+        class="scroll-top"
+        aria-label="Back to top">
         ↑
     </a>
 
 
-    <!-- =================================
-         JAVASCRIPT
-    ================================== -->
-
-    <script src="script.js"></script>
+    <!-- JAVASCRIPT -->
+    <script src="script.js" defer></script>
 
 </body>
 
