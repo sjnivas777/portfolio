@@ -384,9 +384,9 @@ button {
 
 .profile-pic {
     position: relative;
-    z-index: 2;
-    width: 150%;
-    aspect-ratio: 4 /5 ;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 2 / 3;
     object-fit: cover;
     border-radius: 0;
     background: var(--card-color);
