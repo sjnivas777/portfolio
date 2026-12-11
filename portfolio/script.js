@@ -37,11 +37,37 @@ function applyTheme(theme) {
 applyTheme(savedTheme);
 
 // Theme toggle button
-if (themeToggle) {
 
+const root = document.documentElement;
+const themeToggle = document.getElementById("themeToggle");
+
+// Load saved theme
+let savedTheme = "light";
+
+try {
+    savedTheme = localStorage.getItem("theme") || "light";
+} catch (error) {
+    console.log("Local storage unavailable");
+}
+
+// Apply theme
+function applyTheme(theme) {
+    root.setAttribute("data-theme", theme);
+
+    if (themeToggle) {
+        themeToggle.textContent =
+            theme === "dark" ? "☀" : "☾";
+    }
+}
+
+// Initial theme
+applyTheme(savedTheme);
+
+// Button click
+if (themeToggle) {
     themeToggle.addEventListener("click", function () {
 
-        const currentTheme = root.dataset.theme;
+        const currentTheme = root.getAttribute("data-theme");
 
         const newTheme =
             currentTheme === "dark" ? "light" : "dark";
@@ -53,9 +79,7 @@ if (themeToggle) {
         } catch (error) {
             console.log("Unable to save theme");
         }
-
     });
-
 }
 
 
