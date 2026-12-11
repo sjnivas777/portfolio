@@ -1,158 +1,216 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
+
 <head>
+    <!-- Basic Meta Tags -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Sri Rohithnivas S J |Aspiring Full Stack Developer</title>
+    <title>Sri Rohithnivas S J | Aspiring Full Stack Developer</title>
 
     <meta name="description"
-          content="Portfolio of Sri Rohithnivas S J, Full Stack Developer.">
+          content="Portfolio of Sri Rohithnivas S J, an aspiring Full Stack Developer skilled in HTML, CSS, JavaScript, Java, Python, React and Spring Boot.">
 
-    <meta name="author" content="Sri Rohithnivas S J">
+    <meta name="keywords"
+          content="Sri Rohithnivas, Full Stack Developer, Web Developer, Java Developer, Portfolio">
 
+    <meta name="author"
+          content="Sri Rohithnivas S J">
+
+    <meta name="theme-color"
+          content="#f3eee4">
+
+    <meta name="robots"
+          content="index, follow">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title"
+          content="Sri Rohithnivas S J | Portfolio">
+
+    <meta property="og:description"
+          content="Explore my portfolio, technical skills and projects.">
+
+    <meta property="og:type"
+          content="website">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- CSS -->
     <link rel="stylesheet" href="Style.css">
 </head>
 
 <body>
 
-<!-- Theme Toggle -->
-<button id="themeToggle" aria-label="Switch to dark mode">
-    ☾
-</button>
+    <!-- =================================
+         HEADER / NAVBAR
+    ================================== -->
 
-<!-- Mobile Menu Button -->
-<button id="menuToggle" aria-label="Open menu" aria-expanded="false">
-    ☰
-</button>
-
-<!-- Navigation Menu -->
-<nav id="menu" class="nav">
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
-</nav>
-
-
-    <!-- Navbar -->
     <header class="navbar">
+
         <div class="container nav-inner">
 
+            <!-- Logo -->
             <a href="#home" class="logo">
                 SJ <span>Nivas.</span>
             </a>
 
+            <!-- Navigation -->
             <nav class="nav" id="menu">
+
                 <a href="#home">Home</a>
                 <a href="#about">About</a>
-                <a href="#Skills">Skills</a>
+                <a href="#skills">Skills</a>
                 <a href="#projects">Projects</a>
                 <a href="#contact">Contact</a>
+
             </nav>
 
+            <!-- Navigation Buttons -->
             <div class="nav-buttons">
 
+                <!-- Theme Toggle -->
                 <button class="icon-btn"
                         id="themeToggle"
-                        aria-label="Toggle theme">
-                    ☀
+                        type="button"
+                        aria-label="Switch to dark mode">
+                    ☾
                 </button>
 
+                <!-- Mobile Menu Toggle -->
                 <button class="icon-btn menu-btn"
                         id="menuToggle"
+                        type="button"
                         aria-label="Open menu"
-                        aria-expanded="false">
+                        aria-expanded="false"
+                        aria-controls="menu">
                     ☰
                 </button>
 
             </div>
 
         </div>
+
     </header>
 
 
+    <!-- =================================
+         MAIN CONTENT
+    ================================== -->
+
     <main class="container">
 
-        <!-- Home Section -->
+
+        <!-- =================================
+             1. HOME SECTION
+        ================================== -->
+
         <section id="home" class="page home">
 
-            <img src=""
-                 alt="Sri Rohithnivas S J"
-                 class="profile-pic">
+            <div class="hero-text">
 
-            <div class="availability">
-                <span>●</span> Open to Opportunities
+                <div class="availability">
+                    <span class="pulse" aria-hidden="true"></span> Open to Opportunities
+                </div>
+
+                <h1>
+                    Hi, I'm
+                    <br>
+                    <span class="highlight">
+                        Sri Rohithnivas S J
+                    </span>
+                </h1>
+
+                <p class="role">
+                    Full Stack Developer
+                </p>
+
+                <p class="intro">
+                    B.Sc. Computer Science graduate interested in
+                    building modern websites and web applications.
+                    I enjoy learning new technologies and developing
+                    practical projects.
+                </p>
+
+                <div class="buttons">
+
+                    <a href="img/Resume.pdf"
+                       download
+                       class="btn">
+                        Download Resume
+                    </a>
+
+                    <a href="#contact"
+                       class="btn outline">
+                        Contact Me
+                    </a>
+
+                </div>
+
             </div>
 
-            <h1>
-                Hi, I'm
-                <br>
-                <span class="highlight">
-                    Sri Rohithnivas S J
-                </span>
-            </h1>
-
-            <p class="role">
-                Full Stack Developer
-            </p>
-
-            <p class="intro">
-                B.Sc. Computer Science graduate interested in
-                building modern websites and web applications.
-                I enjoy learning new technologies and developing
-                practical projects.
-            </p>
-
-            <div class="buttons">
-
-                <a href="img/Resume.pdf"
-                   download
-                   class="btn">
-                    Download Resume
-                </a>
-
-                <a href="#contact"
-                   class="btn outline">
-                    Contact Me
-                </a>
-
-            </div>
+            <!-- Replace src with your photo, e.g. img/profile.jpg -->
+            <figure class="profile-frame">
+                <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Crect width='400' height='500' fill='%23e6dccb'/%3E%3Ctext x='200' y='285' font-family='Georgia,serif' font-size='160' text-anchor='middle' fill='%23b8462a'%3ESJ%3C/text%3E%3C/svg%3E"
+                     alt="Sri Rohithnivas S J"
+                     class="profile-pic">
+                <figcaption>Salem, Tamil Nadu</figcaption>
+            </figure>
 
         </section>
 
 
-        <!-- About Section -->
+        <!-- =================================
+             2. ABOUT SECTION
+        ================================== -->
+
         <section id="about" class="page">
 
-            <h2>About Me</h2>
+            <h2><span class="num">01</span> About Me</h2>
 
-            <div class="card">
+            <div class="about-grid">
 
-                <h3>Personal Information</h3>
+                <div class="card">
 
-                <p><strong>Name:</strong> Sri Rohithnivas S J</p>
+                    <h3>Personal Information</h3>
 
-                <p><strong>Degree:</strong> B.Sc. Computer Science</p>
+                    <p>
+                        <strong>Name:</strong>
+                        Sri Rohithnivas S J
+                    </p>
 
-                <p><strong>Location:</strong> Salem, Tamil Nadu</p>
+                    <p>
+                        <strong>Degree:</strong>
+                        B.Sc. Computer Science
+                    </p>
 
-                <p><strong>Interest:</strong> Full Stack Development</p>
+                    <p>
+                        <strong>Location:</strong>
+                        Salem, Tamil Nadu
+                    </p>
 
-            </div>
+                    <p>
+                        <strong>Interest:</strong>
+                        Full Stack Development
+                    </p>
+
+                </div>
 
 
-            <div class="card">
+                <div class="card">
 
-                <h3>Career Objective</h3>
+                    <h3>Career Objective</h3>
 
-                <p>
-                    To improve my technical skills, gain industry
-                    experience and contribute to real-world
-                    software development projects.
-                </p>
+                    <p>
+                        To improve my technical skills, gain industry
+                        experience and contribute to real-world
+                        software development projects.
+                    </p>
+
+                </div>
 
             </div>
 
@@ -160,98 +218,105 @@
             <h3 class="sub-title">Education</h3>
 
 
-            <div class="card education-card">
+            <div class="timeline">
 
-                <h3>B.Sc. Computer Science</h3>
+                <div class="card education-card">
 
-                <p>
-                    Government Arts and Science College, Anthiyur
-                </p>
+                    <h3>B.Sc. Computer Science</h3>
 
-                <span class="muted">2026</span>
+                    <p>
+                        Government Arts and Science College, Anthiyur
+                    </p>
 
-            </div>
+                    <span class="muted">2026</span>
 
-
-            <div class="card education-card">
-
-                <h3>Higher Secondary Certificate (HSC)</h3>
-
-                <p>
-                    Government Higher Secondary School, Thevur
-                </p>
-
-                <span class="muted">2023</span>
-
-            </div>
+                </div>
 
 
-            <div class="card education-card">
+                <div class="card education-card">
 
-                <h3>Secondary School Leaving Certificate (SSLC)</h3>
+                    <h3>Higher Secondary Certificate (HSC)</h3>
 
-                <p>
-                    Amala Matriculation and Higher Secondary School
-                </p>
+                    <p>
+                        Government Higher Secondary School, Thevur
+                    </p>
 
-                <span class="muted">2021</span>
+                    <span class="muted">2023</span>
+
+                </div>
+
+
+                <div class="card education-card">
+
+                    <h3>Secondary School Leaving Certificate (SSLC)</h3>
+
+                    <p>
+                        Amala Matriculation and Higher Secondary School
+                    </p>
+
+                    <span class="muted">2021</span>
+
+                </div>
 
             </div>
 
         </section>
 
 
-        <!-- Skills Section -->
-        <section id="Skills" class="page">
+        <!-- =================================
+             3. SKILLS SECTION
+        ================================== -->
 
-            <h2>My Skills</h2>
+        <section id="skills" class="page">
+
+            <h2><span class="num">02</span> My Skills</h2>
 
             <div class="skills-grid">
 
                 <div class="card skill-card">
-                    <span>🌐</span>
+                    <span class="skill-icon">🌐</span>
                     <h3>HTML</h3>
                     <p>Web Structure</p>
                 </div>
 
                 <div class="card skill-card">
-                    <span>🎨</span>
+                    <span class="skill-icon">🎨</span>
                     <h3>CSS</h3>
                     <p>Web Styling</p>
                 </div>
 
                 <div class="card skill-card">
-                    <span>⚡</span>
+                    <span class="skill-icon">⚡</span>
                     <h3>JavaScript</h3>
                     <p>Web Interaction</p>
                 </div>
 
                 <div class="card skill-card">
-                    <span>☕</span>
+                    <span class="skill-icon">☕</span>
                     <h3>Java</h3>
                     <p>Programming</p>
                 </div>
 
                 <div class="card skill-card">
-                    <span>🐍</span>
+                    <span class="skill-icon">🐍</span>
                     <h3>Python</h3>
                     <p>Programming</p>
                 </div>
 
                 <div class="card skill-card">
-                    <span>🗄️</span>
+                    <span class="skill-icon">🗄️</span>
                     <h3>MySQL</h3>
                     <p>Database</p>
                 </div>
 
                 <div class="card skill-card">
-                    <span>⚛️</span>
+                    <span class="skill-icon">⚛️</span>
                     <h3>React</h3>
                     <p>Frontend Library</p>
                 </div>
 
                 <div class="card skill-card">
-                    <span>🍃</span>
+                    <span class="skill-icon">🍃</span>
                     <h3>Spring Boot</h3>
                     <p>Backend Framework</p>
                 </div>
@@ -261,14 +326,19 @@
         </section>
 
 
-        <!-- Projects Section -->
+        <!-- =================================
+             4. PROJECTS SECTION
+        ================================== -->
+
         <section id="projects" class="page">
 
-            <h2>My Projects</h2>
+            <h2><span class="num">03</span> My Projects</h2>
 
             <div class="projects-grid">
 
+
                 <!-- Project 1 -->
+
                 <article class="card project-card">
 
                     <small>PROJECT 01</small>
@@ -281,8 +351,10 @@
                     </p>
 
                     <div class="tags">
+
                         <span class="tag">Java</span>
                         <span class="tag">MySQL</span>
+
                     </div>
 
                     <a href="https://github.com/your-username/student-management-system"
@@ -296,6 +368,7 @@
 
 
                 <!-- Project 2 -->
+
                 <article class="card project-card">
 
                     <small>PROJECT 02</small>
@@ -308,9 +381,11 @@
                     </p>
 
                     <div class="tags">
+
                         <span class="tag">Java</span>
                         <span class="tag">MySQL</span>
                         <span class="tag">React</span>
+
                     </div>
 
                     <a href="https://github.com/your-username/bike-management-system"
@@ -324,6 +399,7 @@
 
 
                 <!-- Project 3 -->
+
                 <article class="card project-card">
 
                     <small>PROJECT 03</small>
@@ -336,11 +412,13 @@
                     </p>
 
                     <div class="tags">
+
                         <span class="tag">HTML</span>
                         <span class="tag">CSS</span>
                         <span class="tag">JavaScript</span>
                         <span class="tag">Spring Boot</span>
                         <span class="tag">MySQL</span>
+
                     </div>
 
                     <a href="https://github.com/your-username/ms-dairy"
@@ -354,6 +432,7 @@
 
 
                 <!-- Project 4 -->
+
                 <article class="card project-card">
 
                     <small>PROJECT 04</small>
@@ -366,8 +445,10 @@
                     </p>
 
                     <div class="tags">
+
                         <span class="tag">Django</span>
                         <span class="tag">React</span>
+
                     </div>
 
                     <a href="https://github.com/your-username/amazon-clone"
@@ -384,17 +465,23 @@
         </section>
 
 
-        <!-- Contact Section -->
+        <!-- =================================
+             5. CONTACT SECTION
+        ================================== -->
+
         <section id="contact" class="page">
 
-            <h2>Contact Me</h2>
+            <h2><span class="num">04</span> Contact Me</h2>
 
             <div class="contact-list">
+
+
+                <!-- Email -->
 
                 <a href="mailto:sjnivas333@gmail.com"
                    class="card contact-card">
 
-                    <span>✉️</span>
+                    <span class="skill-icon">✉️</span>
 
                     <h3>Email</h3>
 
@@ -403,12 +490,14 @@
                 </a>
 
 
+                <!-- LinkedIn -->
+
                 <a href="https://www.linkedin.com/in/sri-rohithnivas-s-j-b374ab3ab/"
                    target="_blank"
                    rel="noopener noreferrer"
                    class="card contact-card">
 
-                    <span>💼</span>
+                    <span class="skill-icon">💼</span>
 
                     <h3>LinkedIn</h3>
 
@@ -417,12 +506,14 @@
                 </a>
 
 
+                <!-- GitHub -->
+
                 <a href="https://github.com/your-username"
                    target="_blank"
                    rel="noopener noreferrer"
                    class="card contact-card">
 
-                    <span>💻</span>
+                    <span class="skill-icon">💻</span>
 
                     <h3>GitHub</h3>
 
@@ -433,20 +524,24 @@
             </div>
 
 
+            <!-- Contact Form -->
+
             <h3 class="sub-title">Send Me a Message</h3>
 
-            <form class="form" id="contactForm">
+            <form class="form" id="contactForm" novalidate>
 
                 <input type="text"
                        id="contactName"
                        placeholder="Your Name"
                        required
-                       minlength="2">
+                       minlength="2"
+                       autocomplete="name">
 
                 <input type="email"
                        id="contactEmail"
                        placeholder="Your Email"
-                       required>
+                       required
+                       autocomplete="email">
 
                 <textarea id="contactMessage"
                           rows="5"
@@ -460,14 +555,20 @@
 
             </form>
 
-            <p id="formStatus" class="form-status" aria-live="polite"></p>
+            <p id="formStatus"
+               class="form-status"
+               aria-live="polite">
+            </p>
 
         </section>
 
     </main>
 
 
-    <!-- Footer -->
+    <!-- =================================
+         FOOTER
+    ================================== -->
+
     <footer class="footer">
 
         <p>
@@ -479,7 +580,10 @@
     </footer>
 
 
-    <!-- Back to Top -->
+    <!-- =================================
+         BACK TO TOP
+    ================================== -->
+
     <a href="#home"
        class="scroll-top"
        aria-label="Back to top">
@@ -487,8 +591,12 @@
     </a>
 
 
+    <!-- =================================
+         JAVASCRIPT
+    ================================== -->
+
     <script src="script.js"></script>
 
 </body>
-</html>
 
+</html>

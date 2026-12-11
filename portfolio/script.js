@@ -1,252 +1,134 @@
+(function () {
+    "use strict";
 
-// =================================
-// 1. DARK / LIGHT THEME
-// =================================
+    const root = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    const menuToggle = document.getElementById("menuToggle");
+    const menu = document.getElementById("menu");
+    const scrollTop = document.querySelector(".scroll-top");
+    const form = document.getElementById("contactForm");
+    const formStatus = document.getElementById("formStatus");
+    const year = document.getElementById("year");
 
-const root = document.documentElement;
-const themeToggle = document.getElementById("themeToggle");
+    const CONTACT_EMAIL = "sjnivas333@gmail.com";
 
-// Load saved theme
-let savedTheme = "light";
+    /* ---------- Footer year ---------- */
+    if (year) {
+        year.textContent = new Date().getFullYear();
+    }
 
-try {
-    savedTheme = localStorage.getItem("theme") || "light";
-} catch (error) {
-    console.log("Local storage unavailable");
-}
+    /* ---------- Theme toggle ---------- */
+    function safeGet(key) {
+        try { return localStorage.getItem(key); } catch (e) { return null; }
+    }
 
-// Apply theme
-function applyTheme(theme) {
-    root.setAttribute("data-theme", theme);
+    function safeSet(key, value) {
+        try { localStorage.setItem(key, value); } catch (e) { /* storage unavailable */ }
+    }
+
+    function applyTheme(theme) {
+        const dark = theme === "dark";
+        root.setAttribute("data-theme", dark ? "dark" : "light");
+        if (themeToggle) {
+            themeToggle.textContent = dark ? "☀" : "☾";
+            themeToggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+        }
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) {
+            meta.setAttribute("content", dark ? "#121110" : "#f3eee4");
+        }
+    }
+
+    const saved = safeGet("theme");
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    applyTheme(saved || (prefersDark ? "dark" : "light"));
 
     if (themeToggle) {
-        themeToggle.textContent =
-            theme === "dark" ? "☀" : "☾";
-
-        themeToggle.setAttribute(
-            "aria-label",
-            theme === "dark"
-                ? "Switch to light mode"
-                : "Switch to dark mode"
-        );
-    }
-}
-
-// Initial theme
-applyTheme(savedTheme);
-
-// Theme toggle button
-if (themeToggle) {
-    themeToggle.addEventListener("click", function () {
-        const currentTheme =
-            root.getAttribute("data-theme");
-
-        const newTheme =
-            currentTheme === "dark" ? "light" : "dark";
-
-        applyTheme(newTheme);
-
-        try {
-            localStorage.setItem("theme", newTheme);
-        } catch (error) {
-            console.log("Unable to save theme");
-        }
-    });
-}
-
-
-// =================================
-// 2. PAGE LOADER
-// =================================
-
-window.addEventListener("load", function () {
-    const loader = document.getElementById("loader");
-    const login = document.getElementById("login");
-
-    setTimeout(function () {
-        if (loader) {
-            loader.style.opacity = "0";
-            loader.style.visibility = "hidden";
-        }
-
-        if (login) {
-            login.style.display = "block";
-        }
-    }, 1000);
-});
-
-
-// =================================
-// 3. MOBILE MENU
-// =================================
-
-const menuToggle = document.getElementById("menuToggle");
-const menu = document.getElementById("menu");
-
-if (menuToggle && menu) {
-    menuToggle.addEventListener("click", function () {
-        const isOpen = menu.classList.toggle("open");
-
-        menuToggle.textContent = isOpen ? "✕" : "☰";
-
-        menuToggle.setAttribute(
-            "aria-expanded",
-            String(isOpen)
-        );
-
-        menuToggle.setAttribute(
-            "aria-label",
-            isOpen ? "Close menu" : "Open menu"
-        );
-    });
-
-    // Close menu when clicking links
-    menu.querySelectorAll("a").forEach(function (link) {
-        link.addEventListener("click", function () {
-            menu.classList.remove("open");
-
-            menuToggle.textContent = "☰";
-
-            menuToggle.setAttribute(
-                "aria-expanded",
-                "false"
-            );
-
-            menuToggle.setAttribute(
-                "aria-label",
-                "Open menu"
-            );
+        themeToggle.addEventListener("click", function () {
+            const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+            applyTheme(next);
+            safeSet("theme", next);
         });
-    });
-}
+    }
 
+    /* ---------- Mobile menu ---------- */
+    function setMenu(open) {
+        if (!menu || !menuToggle) return;
+        menu.classList.toggle("open", open);
+        menuToggle.setAttribute("aria-expanded", String(open));
+        menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        menuToggle.textContent = open ? "✕" : "☰";
+    }
 
-// =================================
-// 4. ACTIVE NAVIGATION
-// =================================
+    if (menuToggle) {
+        menuToggle.addEventListener("click", function () {
+            setMenu(!menu.classList.contains("open"));
+        });
+    }
 
-const navLinks = document.querySelectorAll(".nav a");
-const sections = document.querySelectorAll("main section[id]");
-
-if ("IntersectionObserver" in window) {
-    const navObserver = new IntersectionObserver(
-        function (entries) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                    navLinks.forEach(function (link) {
-                        link.classList.toggle(
-                            "active",
-                            link.getAttribute("href") ===
-                            "#" + entry.target.id
-                        );
-                    });
-                }
+    if (menu) {
+        menu.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                setMenu(false);
             });
-        },
-        {
-            rootMargin: "-35% 0px -55% 0px"
-        }
-    );
+        });
+    }
 
-    sections.forEach(function (section) {
-        navObserver.observe(section);
-    });
-}
-
-
-// =================================
-// 5. SCROLL REVEAL ANIMATION
-// =================================
-
-const pages = document.querySelectorAll(".page");
-
-if ("IntersectionObserver" in window) {
-    const revealObserver = new IntersectionObserver(
-        function (entries, observer) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("visible");
-                    observer.unobserve(entry.target);
-                }
-            });
-        },
-        {
-            threshold: 0.12
-        }
-    );
-
-    pages.forEach(function (page) {
-        page.classList.add("reveal");
-        revealObserver.observe(page);
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") setMenu(false);
     });
 
-} else {
-    pages.forEach(function (page) {
-        page.classList.add("visible");
+    window.addEventListener("resize", function () {
+        if (window.innerWidth > 768) setMenu(false);
     });
-}
 
+    /* ---------- Back to top visibility ---------- */
+    if (scrollTop) {
+        const toggleScrollTop = function () {
+            scrollTop.classList.toggle("visible", window.scrollY > 600);
+        };
+        window.addEventListener("scroll", toggleScrollTop, { passive: true });
+        toggleScrollTop();
+    }
 
-// =================================
-// 6. FOOTER YEAR
-// =================================
+    /* ---------- Contact form ---------- */
+    function showStatus(message, isError) {
+        if (!formStatus) return;
+        formStatus.textContent = message;
+        formStatus.classList.toggle("error", Boolean(isError));
+    }
 
-const year = document.getElementById("year");
+    if (form) {
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
 
-if (year) {
-    year.textContent = new Date().getFullYear();
-}
+            const name = document.getElementById("contactName").value.trim();
+            const email = document.getElementById("contactEmail").value.trim();
+            const message = document.getElementById("contactMessage").value.trim();
 
-
-// =================================
-// 7. CONTACT FORM
-// =================================
-
-const contactForm = document.getElementById("contactForm");
-const formStatus = document.getElementById("formStatus");
-
-if (contactForm) {
-    contactForm.addEventListener("submit", function (event) {
-        event.preventDefault();
-
-        const name =
-            document.getElementById("contactName").value.trim();
-
-        const email =
-            document.getElementById("contactEmail").value.trim();
-
-        const message =
-            document.getElementById("contactMessage").value.trim();
-
-        if (name.length < 2 || message.length < 10) {
-            if (formStatus) {
-                formStatus.textContent =
-                    "Please enter valid details.";
+            if (name.length < 2) {
+                showStatus("Please enter your name (at least 2 characters).", true);
+                return;
             }
-            return;
-        }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showStatus("Please enter a valid email address.", true);
+                return;
+            }
+            if (message.length < 10) {
+                showStatus("Your message should be at least 10 characters.", true);
+                return;
+            }
 
-        const subject = encodeURIComponent(
-            "Portfolio Contact - " + name
-        );
-
-        const body = encodeURIComponent(
-            "Name: " + name +
-            "\nEmail: " + email +
-            "\n\nMessage:\n" + message
-        );
-
-        const mailLink =
-            "mailto:sjnivas333@gmail.com?subject=" +
-            subject +
-            "&body=" +
-            body;
-
-        if (formStatus) {
-            formStatus.textContent =
-                "Opening your email application...";
-        }
-
-        window.location.href = mailLink;
-    });
-}
+            // No backend here: open the visitor's email app with the message filled in.
+            const subject = encodeURIComponent("Portfolio contact from " + name);
+            const body = encodeURIComponent(
+                "Name: " + name + "\n" +
+                "Email: " + email + "\n\n" +
+                message
+            );
+            window.location.href = "mailto:" + CONTACT_EMAIL + "?subject=" + subject + "&body=" + body;
+            showStatus("Opening your email app…", false);
+            form.reset();
+        });
+    }
+})();
