@@ -370,7 +370,7 @@ button {
     margin: 0;
     position: relative;
     justify-self: end;
-    width: min(100%, 380px);
+    width: min(100%, 240px);
 }
 
 .profile-frame::before {
@@ -386,7 +386,7 @@ button {
     position: relative;
     z-index: 1;
     width: 100%;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 2 / 3;
     object-fit: cover;
     border-radius: 0;
     background: var(--card-color);
@@ -742,7 +742,7 @@ button {
 
     .profile-frame {
         justify-self: start;
-        width: min(70%, 300px);
+        width: min(60%, 200px);
         order: -1;
     }
 
