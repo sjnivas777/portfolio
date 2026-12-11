@@ -94,7 +94,16 @@
     --speed: 0.3s;
 }
 
+
 /* Dark mode */
+
+
+:root[data-theme="dark"] {
+    --bg: black;
+    --surface: #7091;
+    --text: #f1f5f2;
+    --muted: #a3b4a8;
+}
 
 :root[data-theme="dark"] {
     --bg: black;
