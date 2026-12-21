@@ -37,3 +37,15 @@
     document.addEventListener("keydown", function (e) {
         if (e.key === "Escape" && imgViewer.classList.contains("open")) closeViewer();
     });
+    const themeToggle = document.getElementById("themeToggle");
+const page = document.documentElement;
+
+const savedTheme = localStorage.getItem("portfolio-theme");
+if (savedTheme) page.dataset.theme = savedTheme;
+
+themeToggle.addEventListener("click", () => {
+    const nextTheme = page.dataset.theme === "dark" ? "light" : "dark";
+    page.dataset.theme = nextTheme;
+    localStorage.setItem("portfolio-theme", nextTheme);
+    themeToggle.textContent = nextTheme === "dark" ? "☾" : "☀";
+});
